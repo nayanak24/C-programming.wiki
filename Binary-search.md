@@ -16,62 +16,89 @@ void initstack(stack *s)
 
 {
 s->top = -1;
+
 }
 int isFull(stack *s)
+
 
 {
 return (s->top == max - 1);
 
+
 }
 void push(stack *s, int e)
+
 {
+
 
 s->top++;
 
+
 s->ele[s->top] = e;
+
 
 }
 int isEmpty(stack *s)
 
 
+
 { return (s->top == -1);
+
 
 }
 int pop(stack *s)
+
 {
 int e = s->ele[s->top];
 
+
 s->top--;
 
+
 return e;
+
 
 }
 void display(stack *s)
 {
+
 FILE *fp4 = fopen("stack.txt", "w");
+
 if ((s->top) == -1)
+
 {
     printf("Stack is empty. \n");
+
 }
 else
 {
     printf("Stack elements are\n");
+
     for (int i = s->top; i >= 0; i--)
+
     {
         printf("%d\n", s->ele[i]);
+
         fprintf(fp4, "%d ", s->ele[i]);
+
     }
+
 }
 }
 int main()
 {
 stack s;
 int p, t, q, i, num,count1=0,count2=0;
+
 FILE* fp1 = fopen("generate.txt", "w");
+
 printf("Enter the range \n");
 scanf("%d %d", &p, &q);
+
+
 printf("Enter the  number of elements to generate: ");
 scanf("%d", &t);
+
  FILE *fp5=fopen("operation.txt","w");
 fprintf(fp5,"generated elements are :");
 for (i = 0; i < t; i++)
