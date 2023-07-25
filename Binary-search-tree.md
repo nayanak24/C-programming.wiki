@@ -1,9 +1,15 @@
-#include <stdio.h> #include <stdlib.h> 
+#include <stdio.h> 
+
+#include <stdlib.h> 
+
 #include <time.h>
+
 
 // Structure for a binary tree node struct Node {
 
+
 int data;
+
 
 struct Node* left;
 
@@ -12,24 +18,31 @@ struct Node* right;
 };
 // Function to create a new node struct Node* createNode(int data) {
 
+
 struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+
 
 if (newNode == NULL) {
 
     printf("Memory allocation failed!");
 
+
     exit(1);
 }
 newNode->data = data;
 
+
 newNode->left = newNode->right = NULL;
+
 
 return newNode;
 }
 // Function to insert a node in a binary tree struct Node* insertNode(struct Node* root, int data) {
 
+
 if (root == NULL) 
 {
+
     root = createNode(data);
 
 }
@@ -37,37 +50,59 @@ else
     {
     if (data <= root->data)
 
+
      {
         root->left = insertNode(root->left, data);
+
 
      }
 else
     {
         root->right = insertNode(root->right, data);
+
     }
     }
 return root;
+
 }
 // Function to traverse the binary tree in pre-order void traversePreOrder(struct Node* root,FILE * fp1) {
+
 if (root != NULL) 
+
 {
     fprintf(fp1,"%d ", root->data);
+
     traversePreOrder(root->left,fp1);
+
     traversePreOrder(root->right,fp1);
+
 }
 }
 // Function to traverse the binary tree in post-order void traversePostOrder(struct Node* root,FILE * fp1) {
+
 if (root != NULL) 
 {
     traversePostOrder(root->left,fp1);
+
     traversePostOrder(root->right,fp1);
+
     fprintf(fp1,"%d ", root->data);
+
 }
 } // Function to traverse the binary tree in-order void traverseInOrder(struct Node* root,FILE * fp1) {
+
+
+
 if (root != NULL) 
+
+
 {
     traverseInOrder(root->left,fp1);
+
+
     fprintf(fp1,"%d ", root->data);
+
+
     traverseInOrder(root->right,fp1);
 }
 }
