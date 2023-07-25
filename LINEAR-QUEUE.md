@@ -1,19 +1,29 @@
 include<stdio.h>
+
 #include<stdlib.h>
+
 #define SIZE 30
+
 struct queue
 {
 int front,rear;
 int items[SIZE];
 };
 void createqueue(struct queue*Q)
+
 {
 Q->front=0;
+
 Q->rear=-1;
+
 }
 int isEmpty(struct queue*Q)
+
+
 {
 if(Q->front>Q->rear)
+
+
     return 1;
 return 0;
 }
