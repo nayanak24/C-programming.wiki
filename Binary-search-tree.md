@@ -1,29 +1,45 @@
-#include <stdio.h> #include <stdlib.h> #include <time.h>
+#include <stdio.h> #include <stdlib.h> 
+#include <time.h>
+
 // Structure for a binary tree node struct Node {
+
 int data;
+
 struct Node* left;
+
 struct Node* right;
+
 };
 // Function to create a new node struct Node* createNode(int data) {
+
 struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+
 if (newNode == NULL) {
+
     printf("Memory allocation failed!");
+
     exit(1);
 }
 newNode->data = data;
+
 newNode->left = newNode->right = NULL;
+
 return newNode;
 }
 // Function to insert a node in a binary tree struct Node* insertNode(struct Node* root, int data) {
+
 if (root == NULL) 
 {
     root = createNode(data);
+
 }
 else
     {
     if (data <= root->data)
+
      {
         root->left = insertNode(root->left, data);
+
      }
 else
     {
